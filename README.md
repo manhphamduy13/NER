@@ -6,12 +6,12 @@ Dự án Bài tập lớn môn Cấu trúc dữ liệu & Giải thuật. Hệ th
 
 ## 👥 Danh sách thành viên nhóm
 
-| STT | Họ và Tên              | Mã Sinh Viên | Vai trò / Nhiệm vụ chính                                                                                |
-| :-: | :--------------------- | :----------: | :------------------------------------------------------------------------------------------------------ |
-|  1  | 'Nguyễn Thanh Duy'     |  '2410536'   | **Data & Rules Builder:** Xây dựng tập từ điển, viết Regex nhận diện Email, Phone, Date.                |
-|  2  | 'Hoàng Bùi Nghĩa Dũng' |  '2410585'   | **Core DSA Engineer:** Cài đặt thuật toán Trie / Aho-Corasick để tìm kiếm chuỗi tốc độ cao.             |
-|  3  | 'Phạm Duy Mạnh'        |  '2414109'   | **Logic & Context Engine:** Xử lý văn bản đầu vào, viết thuật toán giải quyết xung đột (Longest Match). |
-|  4  | 'Đoàn Hiếu Minh'       |  ' 2412036'  | **Pipeline, IO & Eval:** Ghép nối hệ thống, xử lý đọc/ghi file (JSON/TXT), viết test case và CLI.       |
+| STT | Họ và Tên            | Mã Sinh Viên | Vai trò / Nhiệm vụ chính                                                                                |
+| :-: | :------------------- | :----------: | :------------------------------------------------------------------------------------------------------ |
+|  1  | Nguyễn Thanh Duy     |   2410536    | **Data & Rules Builder:** Xây dựng tập từ điển, viết Regex nhận diện Email, Phone, Date.                |
+|  2  | Hoàng Bùi Nghĩa Dũng |   2410585    | **Core DSA Engineer:** Cài đặt thuật toán Trie / Aho-Corasick để tìm kiếm chuỗi tốc độ cao.             |
+|  3  | Phạm Duy Mạnh        |   2414109    | **Logic & Context Engine:** Xử lý văn bản đầu vào, viết thuật toán giải quyết xung đột (Longest Match). |
+|  4  | Đoàn Hiếu Minh       |   2412036    | **Pipeline, IO & Eval:** Ghép nối hệ thống, xử lý đọc/ghi file (JSON/TXT), viết test case và CLI.       |
 
 ## 🚀 Các tính năng chính (Features)
 
