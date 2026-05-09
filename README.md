@@ -47,8 +47,6 @@ NER_Project/
 └── README.md               # Tài liệu dự án (File này)
 ```
 
-````
-
 ## ⚙️ Hướng dẫn cài đặt và Cấu hình
 
 **Yêu cầu hệ thống:** Python 3.8 trở lên (hoặc[Tên ngôn ngữ nhóm dùng]). Không cần cài đặt các thư viện AI nặng như `Spacy` hay `Transformers`.
@@ -106,4 +104,3 @@ for entity in results:
 - Nâng cấp bộ từ điển phong phú hơn.
 
 ---
-````
