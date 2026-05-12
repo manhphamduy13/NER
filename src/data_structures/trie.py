@@ -20,7 +20,7 @@ class TrieNode:
 
 class Trie:
     """
-    Trie cơ bản, tối ưu cho tiếng Việt.
+    Trie cơ bản, tối ưu cho tiếng Việt.(NFC)
     """
 
     def __init__(self, lowercase: bool = True, normalize_unicode: bool = True) -> None:
