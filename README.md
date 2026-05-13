@@ -1,8 +1,11 @@
-# Rule-Based Named Entity Recognition (NER)
 
-**Nhận dạng Thực thể có tên dựa trên Cấu trúc dữ liệu và Luật (Không sử dụng AI/ML)**
+---
 
-Dự án Bài tập lớn môn Cấu trúc dữ liệu & Giải thuật. Hệ thống này có khả năng trích xuất các thực thể có tên (Tên người, Địa điểm, Tổ chức, Thời gian, Liên hệ...) từ văn bản tiếng Việt thuần túy bằng cách áp dụng các Cấu trúc dữ liệu nâng cao (Trie, Aho-Corasick) kết hợp với các luật (Rule-based) và Biểu thức chính quy (Regex).
+# 🏷️ Rule-Based Named Entity Recognition (NER) cho Tiếng Việt
+
+**Hệ thống Nhận dạng Thực thể có tên (NER) tối ưu hóa bằng Cấu trúc dữ liệu và Luật (Không sử dụng AI/ML)**
+
+Dự án Bài tập lớn môn Cấu trúc dữ liệu & Giải thuật. Hệ thống có khả năng trích xuất 7 loại thực thể (`PERSON`, `LOCATION`, `ORGANIZATION`, `DATE`, `TIME`, `PHONE`, `EMAIL`) từ văn bản tiếng Việt thuần túy bằng cách áp dụng CTDL nâng cao (Trie, Aho-Corasick) kết hợp với các luật ngữ cảnh (Context Rules), xử lý ranh giới câu và Biểu thức chính quy (Regex).
 
 ## 👥 Danh sách thành viên nhóm
 
@@ -13,122 +16,140 @@ Dự án Bài tập lớn môn Cấu trúc dữ liệu & Giải thuật. Hệ th
 |  3  | Phạm Duy Mạnh        |   2414109    | **Core Engine & Tokenizer:** Tách token, nhận diện chữ hoa, cửa sổ ngữ cảnh và phối hợp toàn bộ pipeline (Regex → Dictionary → Context Rules → Conflict Resolution/Longest Match). |
 |  4  | Đoàn Hiếu Minh       |   2412036    | **Pipeline, IO & Eval:** Ghép nối hệ thống (main.py), xử lý đọc/ghi file (JSON/TXT), viết test case, đo F1 và CLI.                                                                 |
 
-## 🚀 Các tính năng chính (Features)
+## 🚀 Các tính năng nổi bật (Dựa trên Engine Pipeline)
 
-- **Nhận diện qua Từ điển (Dictionary-based):** Trích xuất Tên người (`PERSON`), Địa điểm (`LOCATION`), Tổ chức (`ORGANIZATION`).
-- **Nhận diện qua Mẫu (Pattern-based):** Trích xuất Số điện thoại (`PHONE`), Email (`EMAIL`), Thời gian (`DATE`) bằng Regex.
-- **Xử lý ngữ cảnh (Context Rules):** Sử dụng các từ chỉ báo (ví dụ: "Ông", "Thành phố", "Công ty") để dự đoán thực thể.
-- **Tốc độ cao:** Khả năng duyệt văn bản và so khớp với hàng trăm ngàn từ khóa trong từ điển chỉ trong vài mili-giây nhờ CTDL tối ưu.
+1. **Quét từ điển siêu tốc (Dictionary-based & Aho-Corasick):** Trích xuất `PERSON`, `LOCATION`, `ORGANIZATION` và `DATE` (Ngày lễ đặc biệt từ `date.txt`) với độ trễ tính bằng mili-giây.
+2. **Nhận diện mẫu chuẩn (Regex-based):** Xử lý chính xác định dạng linh hoạt của `PHONE`, `EMAIL`, và định dạng thời gian dạng số (`DATE`, `TIME`).
+3. **Thuật toán sinh Tên người động (Dynamic Person Detection):**
+   - Tự động ghép nối [Họ] + [Tên đệm] + [Tên chính] từ bộ dữ liệu hạt giống (seed names).
+   - Tự động bóc tách danh sách người được liệt kê qua dấu phẩy (`,`) hoặc từ nối (`và`, `hoặc`).
+4. **Luật Ngữ cảnh & Ranh giới câu (Context Rules & Boundary Checks):**
+   - Nhận diện thực thể chưa biết bằng các từ chỉ báo Tiền tố/Hậu tố (VD: _"Giám đốc", "Công ty", "tại"_).
+   - **Đặc biệt:** Thuật toán tự động ngắt cửa sổ tìm kiếm khi gặp dấu chấm câu (`.`, `!`, `?`, `\n`) để chặn lỗi nhận diện chéo sai ngữ cảnh.
+5. **Giải quyết xung đột (Conflict Resolution):** Xử lý mượt mà hiện tượng thực thể chồng lấp (Overlapping) bằng nguyên tắc **Greedy Longest Match** kết hợp độ ưu tiên nguồn: `Dict > Regex > Context`.
 
 ## 🧠 Các Cấu trúc dữ liệu & Giải thuật được áp dụng
 
-Để thỏa mãn yêu cầu **không sử dụng Machine Learning**, dự án áp dụng các kỹ thuật sau:
+Để thỏa mãn yêu cầu **không sử dụng Machine Learning/Thư viện AI**, hệ thống là sự kết hợp của:
 
-1. **Trie (Cây tiền tố):** Cấu trúc dữ liệu cốt lõi để lưu trữ toàn bộ từ điển. Giúp giảm độ phức tạp tìm kiếm từ $O(N \times M)$ xuống $O(M)$ với $M$ là độ dài của từ cần tìm.
-2. **Aho-Corasick Automaton (Nâng cao):** Giải thuật so khớp chuỗi đa mẫu (multi-pattern string search), giúp duyệt văn bản đúng 1 lần nhưng tìm được mọi thực thể có trong từ điển.
-3. **Greedy Longest Match:** Thuật toán tham lam để giải quyết xung đột (Overlapping Entities). VD: Ưu tiên nhận diện "Đại học Bách Khoa" thay vì chỉ nhận diện "Đại học".
-4. **Hash Set:** Xử lý tra cứu nhanh các stop-words hoặc các từ chỉ báo.
+- **Trie (Cây tiền tố):** Lưu trữ hàng trăm ngàn từ khóa, giảm độ phức tạp tìm kiếm từ $O(N \times M)$ xuống $O(M)$.
+- **Aho-Corasick Automaton:** Xây dựng cỗ máy trạng thái (FSM) hỗ trợ Failure Links, giúp duyệt toàn bộ văn bản đầu vào **chỉ 1 lần duy nhất** nhưng phát hiện mọi biến thể thực thể.
+- **Hash Set (`frozenset`):** Tra cứu với độ phức tạp $O(1)$ cho các tập hợp Stop-words, Prefix/Suffix Indicators, và Built-in Name Seeds.
 
 ## 📂 Cấu trúc thư mục (Project Structure)
 
 ```text
 NER_Project/
 ├── data/
-│   ├── dictionaries/       # Các file .txt chứa dữ liệu từ điển
-│   ├── input/              # Chứa các file văn bản cần xử lý
-│   └── output/             # Chứa kết quả xuất ra (JSON)
+│   ├── dictionaries/       # Chứa các file từ điển (*.txt bao gồm date.txt)
+│   ├── input/              # File văn bản thô đầu vào (sample.txt)
+│   └── output/             # Thư mục chứa kết quả xuất ra (result.json)
 ├── src/
-│   ├── data_structures/    # Cài đặt Trie, Aho-Corasick
-│   ├── rules/              # Tập luật Regex và Context rules
-│   ├── core/               # Engine chính (Tokenizer, Matcher)
-│   └── utils/              # Đọc/ghi file, in ấn kết quả
-├── tests/                  # Chứa các file test để đo độ chính xác
-├── main.py                 # File thực thi chính của chương trình
-└── README.md               # Tài liệu dự án (File này)
+│   ├── data_structures/    # Cài đặt CTDL (Trie, Aho-Corasick Automaton)
+│   ├── rules/              # Các cấu hình Regex, Prefix/Suffix indicators
+│   ├── core/               # Engine chính (ner_engine.py, tokenizer.py)
+│   └── utils/              # Tiện ích đọc/ghi file (file_io.py) và đánh giá (evaluation.py)
+├── tests/                  # Bộ Test case tự động (kiểm tra IO, Metrics, Dictionaries)
+├── main.py                 # File thực thi chương trình
+├── README.md               # Tài liệu dự án (File này)
+└── requirements.txt        # Các thư viện môi trường cần thiết (VD: pytest)
 ```
 
-## ⚙️ Hướng dẫn cài đặt và Cấu hình
+## ⚙️ Hướng dẫn cài đặt
 
-**Yêu cầu hệ thống:** Python 3.8 trở lên (hoặc[Tên ngôn ngữ nhóm dùng]). Không cần cài đặt các thư viện AI nặng như `Spacy` hay `Transformers`.
+**Yêu cầu hệ thống:** Python 3.8+. Mã nguồn thuần túy, không phụ thuộc thư viện AI/ML nặng.
 
 **Bước 1:** Clone repository về máy
 
 ```bash
 git clone https://github.com/manhphamduy13/NER.git
-cd NER_Project
+cd NER
 ```
 
-**Bước 2:** Đảm bảo dữ liệu từ điển đã có trong thư mục `data/dictionaries/` (persons.txt, locations.txt, organizations.txt, persons_name_parts.txt, persons_surname.txt).
+**Bước 2:** Đảm bảo thư mục `data/dictionaries/` có chứa các file từ điển (có thể lưu với chuẩn `UTF-8-SIG` để tránh lỗi BOM):
 
-**Bước 3:** Chạy chương trình
+- `persons.txt`, `locations.txt`, `organizations.txt`, `date.txt`
+- `persons_surname.txt`, `persons_name_parts.txt`
+
+**Bước 3:** Chạy chương trình chính hoặc chạy bộ Tests
 
 ```bash
 python main.py
+# Hoặc chạy kiểm thử tự động
+pytest tests/
 ```
 
-## 💻 Hướng dẫn sử dụng (Usage)
+## 💻 Hướng dẫn sử dụng (Usage API)
 
-Trong file `main.py`, bạn có thể thay đổi đường dẫn đến file văn bản cần nhận diện:
+Hệ thống được đóng gói thông qua class `NEREngine`, bạn có thể dễ dàng gọi ở bất kỳ file nào:
 
 ```python
 from src.core.ner_engine import NEREngine
+import json
 
-# Khởi tạo engine (Tự động load Trie và Rules)
-engine = NEREngine()
+# 1. Khởi tạo Engine (Tự động nạp bộ Trie, Rules và Dictionaries)
+engine = NEREngine(dict_dir="data/dictionaries")
 
-# Chuỗi văn bản đầu vào
-text = "Sáng ngày 15/08/2023, ông Phạm Nhật Vượng đại diện Vingroup đã có mặt tại Hà Nội."
+# 2. Text đầu vào
+text = "Sáng ngày 12-05-2024, ông Phạm Nhật Vượng gửi email test_ner@gmail.com và tổ chức họp tại Hà Nội nhân dịp Quốc tế Phụ nữ."
 
-# Thực hiện trích xuất
+# 3. Trích xuất
 results = engine.extract(text)
 
-# Hiển thị kết quả
-for entity in results:
-    print(f"Thực thể: {entity['word']} | Loại: {entity['label']} | Vị trí: {entity['start']}-{entity['end']}")
+# 4. In kết quả chuẩn định dạng JSON
+print(json.dumps([e.to_dict() for e in results], ensure_ascii=False, indent=2))
 ```
 
-**Kết quả đầu ra dự kiến:**
+**Mẫu Output (`Entity.to_dict()`):**
 
 ```json[
   {
-    "word": "thứ Hai",
+    "word": "ngày 12-05-2024",
     "label": "DATE",
     "start": 5,
-    "end": 12,
+    "end": 20,
     "source": "regex",
     "score": 1.0
   },
   {
-    "word": "ngày 12/08/2024",
-    "label": "DATE",
-    "start": 14,
-    "end": 29,
+    "word": "Phạm Nhật Vượng",
+    "label": "PERSON",
+    "start": 26,
+    "end": 41,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "test_ner@gmail.com",
+    "label": "EMAIL",
+    "start": 52,
+    "end": 70,
     "source": "regex",
     "score": 1.0
   },
   {
-    "word": "thành phố Long Xuyên",
+    "word": "Hà Nội",
     "label": "LOCATION",
-    "start": 82,
-    "end": 102,
+    "start": 91,
+    "end": 97,
     "source": "dict",
     "score": 1.0
   },
   {
-    "word": "Vietnam Airlines",
-    "label": "ORGANIZATION",
-    "start": 496,
-    "end": 512,
+    "word": "Quốc tế Phụ nữ",
+    "label": "DATE",
+    "start": 107,
+    "end": 121,
     "source": "dict",
     "score": 1.0
   }
 ]
 ```
 
+_(Lưu ý field `source` ghi chú rõ thực thể được tìm ra nhờ cơ chế nào: regex, dict, dynamic hay context)._
+
 ## 📈 Đánh giá & Cải thiện trong tương lai (Future Works)
 
-- Tính điểm Precision, Recall và F1-score trên tập dữ liệu lớn.
-- Xây dựng thêm luật bắt lỗi chính tả (Fuzzy Matching) dựa trên thuật toán **Levenshtein Distance**.
-- Nâng cấp bộ từ điển phong phú hơn.
-
----
+- Tự động hóa Pipeline tính toán các chỉ số `Precision`, `Recall`, `F1-score` thông qua module `evaluation.py`.
+- Xây dựng luật bắt lỗi chính tả tiếng Việt (Fuzzy Matching) dựa trên thuật toán **Khoảng cách Levenshtein (Levenshtein Distance)** để tăng sức chịu lỗi của văn bản.
+- Tối ưu hóa quá trình tiền xử lý dấu câu và mở rộng kho từ điển (Dictionaries) để tăng độ bao phủ (Coverage).
