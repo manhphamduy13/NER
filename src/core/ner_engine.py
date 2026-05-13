@@ -421,12 +421,14 @@ class NEREngine:
             "persons.txt": "PERSON",
             "locations.txt": "LOCATION",
             "organizations.txt": "ORGANIZATION",
+            "date.txt": "DATE",
         }
         summary: Dict[str, int] = {}
         for filename, label in FILE_MAP.items():
             path = os.path.join(dir_path, filename)
             if os.path.isfile(path):
                 summary[label] = self.load_dictionary(path, label)
+
         return summary
 
     def add_entries(self, entries: List[str], entity_type: str) -> None:
