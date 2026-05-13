@@ -1,0 +1,402 @@
+[
+  {
+    "word": "ngày 12/08/2024",
+    "label": "DATE",
+    "start": 14,
+    "end": 29,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Nguyễn Minh Quân",
+    "label": "PERSON",
+    "start": 31,
+    "end": 47,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Trần Thu Hà",
+    "label": "PERSON",
+    "start": 57,
+    "end": 68,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "thành phố Long Xuyên",
+    "label": "LOCATION",
+    "start": 82,
+    "end": 102,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "tỉnh An Giang",
+    "label": "LOCATION",
+    "start": 104,
+    "end": 117,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "6 giờ 30 phút",
+    "label": "TIME",
+    "start": 122,
+    "end": 135,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Hồ Chí Minh",
+    "label": "PERSON",
+    "start": 147,
+    "end": 158,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Hoàng Văn Thụ",
+    "label": "PERSON",
+    "start": 243,
+    "end": 256,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "quận Phú Nhuận",
+    "label": "LOCATION",
+    "start": 258,
+    "end": 272,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "thành phố Cần Thơ",
+    "label": "LOCATION",
+    "start": 336,
+    "end": 353,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "8 giờ 15 phút",
+    "label": "TIME",
+    "start": 365,
+    "end": 378,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "11 giờ trưa",
+    "label": "TIME",
+    "start": 384,
+    "end": 395,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "sân bay Tân Sơn Nhất",
+    "label": "LOCATION",
+    "start": 411,
+    "end": 431,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Lê Hoàng Nam",
+    "label": "PERSON",
+    "start": 443,
+    "end": 455,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Vietnam",
+    "label": "LOCATION",
+    "start": 496,
+    "end": 503,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "14:00",
+    "label": "TIME",
+    "start": 552,
+    "end": 557,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 12/08/2024",
+    "label": "DATE",
+    "start": 558,
+    "end": 573,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 14/08/2024",
+    "label": "DATE",
+    "start": 593,
+    "end": 608,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Phạm Gia Hưng",
+    "label": "PERSON",
+    "start": 669,
+    "end": 682,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Đại học Bách khoa Hà Nội",
+    "label": "ORGANIZATION",
+    "start": 690,
+    "end": 714,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Hồ Chí Minh",
+    "label": "PERSON",
+    "start": 753,
+    "end": 764,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Nguyễn Huệ",
+    "label": "PERSON",
+    "start": 841,
+    "end": 851,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "quận 1",
+    "label": "LOCATION",
+    "start": 853,
+    "end": 859,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 14 tháng 8 năm 2024",
+    "label": "DATE",
+    "start": 909,
+    "end": 933,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Nguyễn Huệ",
+    "label": "PERSON",
+    "start": 977,
+    "end": 987,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Biển Đông",
+    "label": "LOCATION",
+    "start": 1020,
+    "end": 1029,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Võ Văn Kiệt",
+    "label": "PERSON",
+    "start": 1041,
+    "end": 1052,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "21 giờ 45 phút",
+    "label": "TIME",
+    "start": 1066,
+    "end": 1080,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Đặng Quốc Bảo",
+    "label": "PERSON",
+    "start": 1117,
+    "end": 1130,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Nhật Bản",
+    "label": "LOCATION",
+    "start": 1177,
+    "end": 1185,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 20/08/2024",
+    "label": "DATE",
+    "start": 1203,
+    "end": 1218,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 15/08/2024",
+    "label": "DATE",
+    "start": 1305,
+    "end": 1320,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ga Sài Gòn",
+    "label": "LOCATION",
+    "start": 1355,
+    "end": 1365,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "6:00",
+    "label": "TIME",
+    "start": 1370,
+    "end": 1374,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "An Giang",
+    "label": "LOCATION",
+    "start": 1427,
+    "end": 1435,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Phương Trang",
+    "label": "PERSON",
+    "start": 1450,
+    "end": 1462,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "13 giờ 30 phút",
+    "label": "TIME",
+    "start": 1470,
+    "end": 1484,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Quốc khánh",
+    "label": "PERSON",
+    "start": 1575,
+    "end": 1585,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "02/09/2024",
+    "label": "DATE",
+    "start": 1586,
+    "end": 1596,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "Mỹ",
+    "label": "LOCATION",
+    "start": 1650,
+    "end": 1652,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Nhật",
+    "label": "LOCATION",
+    "start": 1695,
+    "end": 1699,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "22:00",
+    "label": "TIME",
+    "start": 1760,
+    "end": 1765,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 31/08/2024",
+    "label": "DATE",
+    "start": 1766,
+    "end": 1781,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "thành phố Đà Lạt",
+    "label": "LOCATION",
+    "start": 1806,
+    "end": 1822,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "tỉnh Lâm Đồng",
+    "label": "LOCATION",
+    "start": 1824,
+    "end": 1837,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Trần Hưng Đạo",
+    "label": "PERSON",
+    "start": 1905,
+    "end": 1918,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "phường 3",
+    "label": "LOCATION",
+    "start": 1920,
+    "end": 1928,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "thành phố Đà Lạt",
+    "label": "LOCATION",
+    "start": 1930,
+    "end": 1946,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 01/09/2024",
+    "label": "DATE",
+    "start": 1973,
+    "end": 1988,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 04/09/2024",
+    "label": "DATE",
+    "start": 1993,
+    "end": 2008,
+    "source": "regex",
+    "score": 1.0
+  }
+]
