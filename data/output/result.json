@@ -1,5 +1,13 @@
 [
   {
+    "word": "thứ Hai",
+    "label": "DATE",
+    "start": 5,
+    "end": 12,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
     "word": "ngày 12/08/2024",
     "label": "DATE",
     "start": 14,
@@ -20,8 +28,8 @@
     "label": "PERSON",
     "start": 57,
     "end": 68,
-    "source": "dynamic",
-    "score": 0.9
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "thành phố Long Xuyên",
@@ -54,6 +62,14 @@
     "end": 158,
     "source": "dict",
     "score": 1.0
+  },
+  {
+    "word": "Trung tâm Hội nghị White Palace",
+    "label": "ORGANIZATION",
+    "start": 203,
+    "end": 234,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "Hoàng Văn Thụ",
@@ -108,14 +124,22 @@
     "label": "PERSON",
     "start": 443,
     "end": 455,
-    "source": "dynamic",
-    "score": 0.9
+    "source": "context",
+    "score": 0.75
   },
   {
-    "word": "Vietnam",
+    "word": "Hà Nội",
     "label": "LOCATION",
+    "start": 459,
+    "end": 465,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Vietnam Airlines",
+    "label": "ORGANIZATION",
     "start": 496,
-    "end": 503,
+    "end": 512,
     "source": "dict",
     "score": 1.0
   },
@@ -148,8 +172,8 @@
     "label": "PERSON",
     "start": 669,
     "end": 682,
-    "source": "dynamic",
-    "score": 0.9
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "Đại học Bách khoa Hà Nội",
@@ -160,12 +184,36 @@
     "score": 1.0
   },
   {
-    "word": "Hồ Chí Minh",
+    "word": "Võ Ngọc Linh",
     "label": "PERSON",
-    "start": 753,
+    "start": 716,
+    "end": 728,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Đại học Quốc gia TP. Hồ Chí Minh",
+    "label": "ORGANIZATION",
+    "start": 732,
     "end": 764,
-    "source": "dict",
-    "score": 1.0
+    "source": "context",
+    "score": 0.75
+  },
+  {
+    "word": "Nguyễn Thị Mai Anh",
+    "label": "PERSON",
+    "start": 771,
+    "end": 789,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "công ty GreenFuture",
+    "label": "ORGANIZATION",
+    "start": 800,
+    "end": 819,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "Nguyễn Huệ",
@@ -181,6 +229,14 @@
     "start": 853,
     "end": 859,
     "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "thứ Tư",
+    "label": "DATE",
+    "start": 901,
+    "end": 907,
+    "source": "regex",
     "score": 1.0
   },
   {
@@ -200,12 +256,12 @@
     "score": 1.0
   },
   {
-    "word": "Biển Đông",
-    "label": "LOCATION",
-    "start": 1020,
+    "word": "nhà hàng Hải Sản Biển Đông",
+    "label": "ORGANIZATION",
+    "start": 1003,
     "end": 1029,
-    "source": "dict",
-    "score": 1.0
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "Võ Văn Kiệt",
@@ -224,12 +280,28 @@
     "score": 1.0
   },
   {
+    "word": "Quân",
+    "label": "PERSON",
+    "start": 1086,
+    "end": 1090,
+    "source": "context",
+    "score": 0.75
+  },
+  {
     "word": "Đặng Quốc Bảo",
     "label": "PERSON",
     "start": 1117,
     "end": 1130,
-    "source": "dynamic",
-    "score": 0.9
+    "source": "context",
+    "score": 0.75
+  },
+  {
+    "word": "Đà Nẵng",
+    "label": "LOCATION",
+    "start": 1133,
+    "end": 1140,
+    "source": "dict",
+    "score": 1.0
   },
   {
     "word": "Nhật Bản",
@@ -246,6 +318,14 @@
     "end": 1218,
     "source": "regex",
     "score": 1.0
+  },
+  {
+    "word": "khách sạn InterContinental Danang Sun Peninsula Resort. Vì",
+    "label": "ORGANIZATION",
+    "start": 1223,
+    "end": 1281,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "ngày 15/08/2024",
@@ -272,6 +352,22 @@
     "score": 1.0
   },
   {
+    "word": "Đà Nẵng",
+    "label": "LOCATION",
+    "start": 1381,
+    "end": 1388,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Thu Hà",
+    "label": "PERSON",
+    "start": 1408,
+    "end": 1414,
+    "source": "context",
+    "score": 0.75
+  },
+  {
     "word": "An Giang",
     "label": "LOCATION",
     "start": 1427,
@@ -280,12 +376,12 @@
     "score": 1.0
   },
   {
-    "word": "Phương Trang",
-    "label": "PERSON",
-    "start": 1450,
+    "word": "xe khách Phương Trang",
+    "label": "ORGANIZATION",
+    "start": 1441,
     "end": 1462,
-    "source": "dynamic",
-    "score": 0.9
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "13 giờ 30 phút",
@@ -296,12 +392,20 @@
     "score": 1.0
   },
   {
-    "word": "Quốc khánh",
-    "label": "PERSON",
-    "start": 1575,
-    "end": 1585,
+    "word": "Đà Lạt",
+    "label": "LOCATION",
+    "start": 1557,
+    "end": 1563,
     "source": "dict",
     "score": 1.0
+  },
+  {
+    "word": "dịp lễ Quốc Khánh",
+    "label": "EVENT",
+    "start": 1568,
+    "end": 1585,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "02/09/2024",
@@ -312,20 +416,52 @@
     "score": 1.0
   },
   {
-    "word": "Mỹ",
-    "label": "LOCATION",
-    "start": 1650,
-    "end": 1652,
-    "source": "dict",
-    "score": 1.0
+    "word": "Nguyễn Thành Đạt",
+    "label": "PERSON",
+    "start": 1626,
+    "end": 1642,
+    "source": "dynamic",
+    "score": 0.9
   },
   {
-    "word": "Nhật",
+    "word": "Huỳnh Mỹ Tiên",
+    "label": "PERSON",
+    "start": 1644,
+    "end": 1657,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Bùi Khánh Vy",
+    "label": "PERSON",
+    "start": 1659,
+    "end": 1671,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Đỗ Anh Khoa",
+    "label": "PERSON",
+    "start": 1673,
+    "end": 1684,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Trương Nhật Minh",
+    "label": "PERSON",
+    "start": 1688,
+    "end": 1704,
+    "source": "dynamic",
+    "score": 0.9
+  },
+  {
+    "word": "Miền Đông",
     "label": "LOCATION",
-    "start": 1695,
-    "end": 1699,
-    "source": "dict",
-    "score": 1.0
+    "start": 1738,
+    "end": 1747,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "22:00",
@@ -358,6 +494,14 @@
     "end": 1837,
     "source": "dict",
     "score": 1.0
+  },
+  {
+    "word": "khách sạn Sunrise Garden",
+    "label": "ORGANIZATION",
+    "start": 1859,
+    "end": 1883,
+    "source": "context",
+    "score": 0.75
   },
   {
     "word": "Trần Hưng Đạo",

@@ -54,11 +54,11 @@ NER_Project/
 **Bước 1:** Clone repository về máy
 
 ```bash
-git clone https://github.com/[username_cua_ban]/NER_Project.git
+git clone https://github.com/manhphamduy13/NER.git
 cd NER_Project
 ```
 
-**Bước 2:** Đảm bảo dữ liệu từ điển đã có trong thư mục `data/dictionaries/` (persons.txt, locations.txt, organizations.txt).
+**Bước 2:** Đảm bảo dữ liệu từ điển đã có trong thư mục `data/dictionaries/` (persons.txt, locations.txt, organizations.txt, persons_name_parts.txt, persons_surname.txt).
 
 **Bước 3:** Chạy chương trình
 
@@ -90,10 +90,38 @@ for entity in results:
 **Kết quả đầu ra dự kiến:**
 
 ```json[
-  {"word": "15/08/2023", "label": "DATE", "start": 10, "end": 20},
-  {"word": "Phạm Nhật Vượng", "label": "PERSON", "start": 26, "end": 41},
-  {"word": "Vingroup", "label": "ORGANIZATION", "start": 51, "end": 59},
-  {"word": "Hà Nội", "label": "LOCATION", "start": 74, "end": 80}
+  {
+    "word": "thứ Hai",
+    "label": "DATE",
+    "start": 5,
+    "end": 12,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "ngày 12/08/2024",
+    "label": "DATE",
+    "start": 14,
+    "end": 29,
+    "source": "regex",
+    "score": 1.0
+  },
+  {
+    "word": "thành phố Long Xuyên",
+    "label": "LOCATION",
+    "start": 82,
+    "end": 102,
+    "source": "dict",
+    "score": 1.0
+  },
+  {
+    "word": "Vietnam Airlines",
+    "label": "ORGANIZATION",
+    "start": 496,
+    "end": 512,
+    "source": "dict",
+    "score": 1.0
+  }
 ]
 ```
 

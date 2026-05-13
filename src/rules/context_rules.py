@@ -65,7 +65,8 @@ PREFIX_INDICATORS = {
     # Doanh nghiệp & Kinh tế
     "công ty", "tổng công ty", "tập đoàn", "doanh nghiệp", "liên doanh",
     "chi nhánh", "văn phòng", "văn phòng đại diện", "nhà máy", "xí nghiệp", "phân xưởng", "cơ sở",
-    "ngân hàng", "quỹ", "quỹ tín dụng", "cửa hàng", "siêu thị", "chuỗi", "đại lý",
+    "ngân hàng", "quỹ", "quỹ tín dụng", "cửa hàng", "siêu thị", "chuỗi", "đại lý", "xe khách", "trung tâm hội nghị",
+    "khách sạn", "nhà hàng",
     
     # Cơ quan Nhà nước & Hành chính
     "bộ", "ban", "ngành", "cục", "tổng cục", "vụ", "cơ quan", "quốc hội", "chính phủ",
@@ -85,6 +86,9 @@ PREFIX_INDICATORS = {
     # Truyền thông & Báo chí
     "báo", "tạp chí", "nhà xuất bản", "nxb", "tòa soạn", "trang tin",
     "đài", "đài phát thanh", "đài truyền hình"
+],
+    "EVENT": [
+    "lễ", "ngày lễ", "dịp lễ", "kỉ niệm"
 ]
 }
 
