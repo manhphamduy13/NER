@@ -1,6 +1,3 @@
-
----
-
 # 🏷️ Rule-Based Named Entity Recognition (NER) cho Tiếng Việt
 
 **Hệ thống Nhận dạng Thực thể có tên (NER) tối ưu hóa bằng Cấu trúc dữ liệu và Luật (Không sử dụng AI/ML)**
@@ -76,7 +73,7 @@ cd NER
 ```bash
 python main.py
 # Hoặc chạy kiểm thử tự động
-pytest tests/
+pytest test/
 ```
 
 ## 💻 Hướng dẫn sử dụng (Usage API)

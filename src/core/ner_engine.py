@@ -60,12 +60,12 @@ _TRAILING_PUNCT = frozenset(",.;:!?\"'»›）)】]")
 class Entity:
     """Một thực thể được trích xuất từ văn bản."""
 
-    word: str  # Văn bản gốc của thực thể
+    word: str 
     label: (
         str  # Loại thực thể: PERSON, LOCATION, ORGANIZATION, DATE, PHONE, EMAIL, TIME
     )
-    start: int  # Vị trí bắt đầu trong văn bản gốc
-    end: int  # Vị trí kết thúc (không bao gồm)
+    start: int 
+    end: int 
     source: str = ""  # Nguồn nhận diện: "dict", "regex", "context"
     score: float = 1.0  # Độ tin cậy (1.0 = chắc chắn, 0.5 = từ context rules)
 
@@ -581,65 +581,8 @@ class NEREngine:
                 # hoặc token cuối là tên Việt phổ biến — tránh nhận địa danh/tổ chức
                 first_lower = group[0].lower
                 last_lower = group[-1].lower
-                first_is_vn = first_lower in self.surnames or first_lower in {
-                    "huỳnh",
-                    "trương",
-                    "đặng",
-                    "lương",
-                    "đinh",
-                    "mạc",
-                    "tạ",
-                    "đàm",
-                    "nghiêm",
-                    "doãn",
-                    "thân",
-                    "cao",
-                    "lư",
-                    "châu",
-                    "ân",
-                    "khuất",
-                    "liêu",
-                    "thái",
-                    "tô",
-                    "từ",
-                }
-                last_is_vn = (
-                    last_lower in self.names
-                    or last_lower in self.name_parts
-                    or last_lower
-                    in {
-                        "vy",
-                        "my",
-                        "mỹ",
-                        "lan",
-                        "hoa",
-                        "mai",
-                        "linh",
-                        "hằng",
-                        "ngân",
-                        "yến",
-                        "thảo",
-                        "trang",
-                        "hương",
-                        "loan",
-                        "nhung",
-                        "dung",
-                        "giang",
-                        "phương",
-                        "minh",
-                        "hùng",
-                        "dũng",
-                        "khoa",
-                        "long",
-                        "tuấn",
-                        "hải",
-                        "sơn",
-                        "nam",
-                        "bình",
-                        "đức",
-                        "thành",
-                    }
-                )
+                first_is_vn = first_lower in self.surnames
+                last_is_vn = last_lower in self.names or last_lower in self.name_parts
                 if first_is_vn or last_is_vn:
                     span_start = group[0].start
                     span_end = group[-1].end
@@ -761,14 +704,10 @@ class NEREngine:
 
             word_lower = unicodedata.normalize("NFC", word).lower()
 
-            # FIX: "anh" chỉ nhận là LOCATION khi có "nước/vương quốc" phía trước
             if label == "LOCATION" and word_lower == "anh":
                 prefix_text = unicodedata.normalize("NFC", text[:start]).lower()
                 if not re.search(r"(nước|vương quốc)\s*$", prefix_text):
                     continue
-
-            # FIX: Bỏ check block "Quốc Khánh" — luôn nhận diện là PERSON
-            # (context "lễ/dịp lễ" không ảnh hưởng đến việc đây là tên người)
 
             entities.append(
                 Entity(
@@ -852,7 +791,6 @@ class NEREngine:
 
                         span_text = text[span_start:span_end]
 
-                        # FIX: Strip dấu câu/khoảng trắng thừa ở cuối span
                         span_text, span_end = _strip_trailing_punct(
                             span_text, text, span_start
                         )
@@ -898,7 +836,6 @@ class NEREngine:
                         span_end = cap_span[-1].end
                         span_text = text[span_start:span_end]
 
-                        # FIX: Strip dấu câu thừa ở cuối suffix span
                         span_text, span_end = _strip_trailing_punct(
                             span_text, text, span_start
                         )
@@ -1022,7 +959,6 @@ class NEREngine:
             else:
                 break
 
-        # FIX: Bỏ token punct/số ở cuối span
         while span and (span[-1].is_punct or span[-1].is_number):
             span.pop()
 
@@ -1198,7 +1134,7 @@ class NEREngine:
             if tok.is_capitalized or tok.is_all_caps:
                 span.append(tok)
             else:
-                span = []  # reset nếu bị ngắt bởi token thường
+                span = []  
         return span
 
     @staticmethod

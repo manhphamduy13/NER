@@ -13,9 +13,10 @@ from typing import Dict, List, Optional, Iterable, Tuple
 @dataclass
 class TrieNode:
     """A node in the Trie."""
+
     children: Dict[str, "TrieNode"] = field(default_factory=dict)
     is_end_of_word: bool = False
-    outputs: List[str] = field(default_factory=list)   # hỗ trợ multiple patterns cùng path
+    outputs: List[str] = field(default_factory=list)
 
 
 class Trie:
@@ -37,7 +38,7 @@ class Trie:
         text = text.strip()
 
         if self.normalize_unicode:
-            text = unicodedata.normalize('NFC', text)  # Rất quan trọng với tiếng Việt
+            text = unicodedata.normalize("NFC", text)  # Rất quan trọng với tiếng Việt
 
         if self.lowercase:
             text = text.lower()
@@ -102,13 +103,15 @@ class Trie:
         text = self._normalize(text)
         node = self.root
         longest = ""
+        current_path = ""  # Dùng để tích lũy các ký tự đã đi qua
 
         for ch in text:
             if ch not in node.children:
                 break
             node = node.children[ch]
+            current_path += ch  # Cộng dồn ký tự hiện tại
             if node.is_end_of_word:
-                longest = text[:len(longest) + 1]  # Cập nhật theo text gốc đã normalize
+                longest = current_path
 
         return longest
 
